@@ -609,8 +609,8 @@ FN DisplayInitial ()
     FillWindow(&window, color_bg)
     y := 0
     WHILE y < height DO
-        DrawFontTileToOverlay(' ', 0, y * 16 + 16, 0, color_gutter, window.Overlay)
-        DrawFontTileToOverlay(' ', (width + 1) * 8, y * 16 + 16, 0, color_gutter, window.Overlay)
+        DrawFontTileToOverlay(' ', 1, y * 16 + 17, 0, color_gutter, window.Overlay)
+        DrawFontTileToOverlay(' ', (width + 1) * 8 + 6, y * 16 + 17, 0, color_gutter, window.Overlay)
         y += 1
     END
 END
@@ -633,8 +633,8 @@ FN DisplayViewBuffer ()
                 x += 1
                 CONTINUE
             END
-            display_x := (x + 1) * 8
-            display_y := (y + 1) * 16
+            display_x := (x + 1) * 8 + 1
+            display_y := (y + 1) * 16 + 1
             color1 := color_fg
             color2 := color_bg
             IF meta & 1 THEN
@@ -714,8 +714,8 @@ FN Main (
         END
     END
 
-    window_width := (width + 2) * 8
-    window_height := height * 16
+    window_width := (width + 2) * 8 + 2
+    window_height := height * 16 + 2
     NewWindow(&window, window_title, window_width, window_height, (640 - window_width) / 2, (480 - window_height) / 2, &menu_bar, 0)
     DisplayInitial()
 
