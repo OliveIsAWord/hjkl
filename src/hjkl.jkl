@@ -617,6 +617,8 @@ END
 
 /// Called whenever `redraw` is set. Find all the tiles that have changed since last redraw, and draw each to the screen.
 FN DisplayViewBuffer ()
+    old_font := GetFont()
+    SetMonoFont()
     y := 0
     WHILE y < height DO
         x := 0
@@ -649,6 +651,7 @@ FN DisplayViewBuffer ()
         END
         y += 1
     END
+    SetFont(old_font)
 END
 
 /// Code that runs before `Main`, things that would be handled by the C language before main.
