@@ -25,6 +25,11 @@ EXTERN FN DrawFontTileToOverlay(
     IN bgColor: ULONG,
     IN overlay: UBYTE,
 )
+EXTERN FN SetFont(
+    IN font: ^UBYTE,
+)
+EXTERN FN GetFont(): ^UBYTE
+EXTERN FN SetMonoFont()
 
 STRUCT Menu
     Items : UBYTE
